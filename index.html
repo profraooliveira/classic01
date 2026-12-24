@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CreateAClassic — Classic 01</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; height: 100vh; height: 100dvh; display: flex; overflow: hidden;
+             font: 14px/1.4 system-ui, sans-serif; background: #14171d; color: #e8e6df; }
+      main { flex: 1; min-width: 0; min-height: 0; position: relative; }
+      /* the loader sets inline display and position on the element */
+      html-stage { display: block !important; position: absolute !important; inset: 0; }
+      html-stage canvas:not([data-stage3d]) { width: 100% !important; height: 100% !important; }
+      .title { position: absolute; left: 20px; top: 14px; max-width: calc(100% - 170px); pointer-events: none; }
+      .title h1 { margin: 0; font-size: 26px; letter-spacing: .04em; }
+      .title p { margin: 0; opacity: .6; }
+      #partName { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; padding: 6px 16px;
+                  border-radius: 99px; background: #000a; white-space: nowrap; pointer-events: none; }
+      #partName:empty { display: none; }
+      #credits { position: absolute; left: 12px; bottom: 12px; font-size: 12px; }
+      #credits summary { width: max-content; list-style: none; cursor: pointer; padding: 5px 12px; border-radius: 99px; background: #000a; }
+      #credits summary::-webkit-details-marker { display: none; }
+      #credits div { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(300px, 80vw); padding: 10px 14px;
+                     border-radius: 10px; background: #1c2028f2; border: 1px solid #3a4150; }
+      #credits p { margin: 0 0 6px; }
+      #credits p:last-child { margin: 0; }
+      #credits a { color: #f0b429; overflow-wrap: anywhere; }
+      #panel { display: contents; }
+      aside { width: 320px; overflow-y: auto; scroll-padding-bottom: 72px; padding: 14px 18px 0; background: #1c2028; border-left: 1px solid #2c313c; }
+      #panel.loading aside { opacity: .4; pointer-events: none; }
+      h2 { margin: 16px 0 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9aa1ae; }
+      .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      button { font: inherit; color: inherit; padding: 6px 11px; cursor: pointer; background: #282e39;
+               border: 1px solid #3a4150; border-radius: 7px; }
+      button.on { border-color: #f0b429; background: #3d3624; }
+      .row.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .places button { padding: 3px 3px 4px; font-size: 12px; line-height: 1.2; }
+      .places img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; margin-bottom: 4px; pointer-events: none; }
+      .places button.busy { opacity: .55; cursor: progress; }
+      .places button.busy img { animation: waiting .8s ease-in-out infinite alternate; }
+      @keyframes waiting { to { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) { .places button.busy img { animation: none; } }
+      #capture { position: absolute; right: 16px; top: 16px; display: flex; align-items: center; gap: 8px; padding: 9px 14px;
+                 background: #1c2028e6; border-radius: 99px; }
+      #capture:hover { border-color: #f0b429; }
+      #capture svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+      #panel.loading #capture { opacity: .4; pointer-events: none; }
+      body[data-tone="dark"] .title { text-shadow: 0 1px 8px #000a; }
+      body[data-tone="light"] .title { color: #171a20; text-shadow: 0 0 6px #fff, 0 0 14px #fffa; }
+      body[data-tone="light"] .title p { opacity: .75; }
+      #accessories button.busy { opacity: .55; cursor: progress; }
+      .swatches button { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid #0006; }
+      .swatches button.on { outline: 2px solid #f0b429; outline-offset: 2px; }
+      input[type=range] { width: 100%; accent-color: #f0b429; }
+      input[type=color] { width: 46px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+      .actions { position: sticky; bottom: 0; margin: 18px -18px 0; padding: 12px 18px; background: #1c2028; border-top: 1px solid #2c313c; }
+      .actions button { flex: 1; padding: 10px; }
+      @media (max-width: 760px) {
+        body { flex-direction: column; }
+        main { flex: none; height: 52dvh; }
+        aside { width: 100%; flex: 1; border-left: 0; border-top: 1px solid #2c313c; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="panel" class="loading" hs-class="ui.Panel">
+      <main>
+        <html-stage src="Main.hs" width="900" height="640" frame-rate="60" background-color="#14171d"></html-stage>
+        <div class="title"><h1>Classic 01</h1><p>Drag to orbit · scroll or pinch to zoom · click a part</p></div>
+        <p id="partName"></p>
+        <details id="credits">
+          <summary>Credits</summary>
+          <div>
+            <p>Car body based on "VW Beetle" by parasar (Blend Swap; original title quoted for attribution only), CC BY 4.0, modified.</p>
+            <p>Model: <a href="https://www.blendswap.com/blend/22856" target="_blank" rel="noopener">https://www.blendswap.com/blend/22856</a></p>
+            <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
+            <p>Photo studios: Poly Haven, CC0.</p>
+          </div>
+        </details>
+        <button id="capture" type="button" title="Save a picture of the car">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5a1.5 1.5 0 0 1 1.5-1.5H7l1.7-2.5h6.6L17 7h2.5A1.5 1.5 0 0 1 21 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.600"/></svg>Capture
+        </button>
+      </main>
+      <aside>
+        <h2>Environment</h2>
+        <div id="environments" class="row places">
+          <button type="button" data-value="studio_small_08"><img src="assets/env/thumbs/studio_small_08.png" alt="" />Studio</button>
+          <button type="button" data-value="brown_photostudio_02"><img src="assets/env/thumbs/brown_photostudio_02.png" alt="" />Loft</button>
+          <button type="button" data-value="sunset"><img src="assets/env/thumbs/sunset.png" alt="" />Sunset</button>
+          <button type="button" data-value="night"><img src="assets/env/thumbs/night.png" alt="" />Night</button>
+          <button type="button" data-value="white_studio"><img src="assets/env/thumbs/white_studio.png" alt="" />White studio</button>
+        </div>
+        <h2>Paint</h2>
+        <div id="paints" class="row swatches"></div>
+        <div class="row" style="margin-top:8px"><input id="paintPicker" type="color" aria-label="Custom paint colour" /> <span>Custom colour</span></div>
+        <h2>Finish</h2>
+        <div id="finish" class="row">
+          <button type="button" data-value="solid">Solid</button><button type="button" data-value="metallic">Metallic</button>
+        </div>
+        <h2>Wheel colour</h2>
+        <div id="rims" class="row swatches"></div>
+        <h2>Wheels</h2>
+        <div id="wheels" class="row">
+          <button type="button" data-value="classic">Original</button><button type="button" data-value="steel">Steel</button>
+          <button type="button" data-value="spoke">Spoke</button><button type="button" data-value="dish">Dish</button>
+        </div>
+        <h2>Bumpers</h2>
+        <div id="bumpers" class="row">
+          <button type="button" data-value="blade">Original</button><button type="button" data-value="tube">Tubular</button>
+        </div>
+        <h2>Accessories</h2>
+        <div id="accessories" class="row"></div>
+        <h2>Ride height</h2>
+        <input id="rideHeight" type="range" min="-5" max="8" step="1" aria-label="Ride height" />
+        <h2>Window tint</h2>
+        <input id="tint" type="range" min="0" max="100" step="1" aria-label="Window tint" />
+        <h2>Open</h2>
+        <div id="openings" class="row">
+          <button type="button" data-value="door_left">Left door</button><button type="button" data-value="door_right">Right door</button>
+          <button type="button" data-value="hood_front">Hood</button><button type="button" data-value="engine_lid">Rear lid</button>
+        </div>
+        <h2>Scene</h2>
+        <div id="toggles" class="row">
+          <button type="button" data-value="lights">Headlights</button><button type="button" data-value="showroom">Showroom spin</button>
+        </div>
+        <div class="row actions"><button id="randomize" type="button">Randomize</button><button id="reset" type="button">Reset</button></div>
+      </aside>
+    </div>
+    <script src="vendor/htmlscript.browser.js"></script>
+  </body>
+</html>
