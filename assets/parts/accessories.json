@@ -10,7 +10,29 @@
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 1604
+  "triangles": 2116,
+  "supports": [
+   [
+    -0.445,
+    1.4179,
+    0.2
+   ],
+   [
+    -0.445,
+    1.4243,
+    -0.46
+   ],
+   [
+    0.445,
+    1.4179,
+    0.2
+   ],
+   [
+    0.445,
+    1.4243,
+    -0.46
+   ]
+  ]
  },
  {
   "id": "acc_roof_luggage",
@@ -26,7 +48,29 @@
   ],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 2312
+  "triangles": 2312,
+  "supports": [
+   [
+    -0.14,
+    1.553,
+    0.04
+   ],
+   [
+    0.14,
+    1.553,
+    0.04
+   ],
+   [
+    -0.14,
+    1.553,
+    -0.36
+   ],
+   [
+    0.14,
+    1.553,
+    -0.36
+   ]
+  ]
  },
  {
   "id": "acc_fog_lights",
@@ -39,7 +83,19 @@
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 1240
+  "triangles": 1240,
+  "supports": [
+   [
+    0.53,
+    0.357,
+    2.018
+   ],
+   [
+    -0.53,
+    0.357,
+    2.018
+   ]
+  ]
  },
  {
   "id": "acc_sun_visor",
@@ -52,7 +108,44 @@
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 620
+  "triangles": 1052,
+  "supports": [
+   [
+    0.0,
+    1.391,
+    0.4685
+   ],
+   [
+    0.2,
+    1.377,
+    0.476
+   ],
+   [
+    -0.2,
+    1.377,
+    0.476
+   ],
+   [
+    0.4,
+    1.337,
+    0.4969
+   ],
+   [
+    -0.4,
+    1.337,
+    0.4969
+   ],
+   [
+    0.5,
+    1.245,
+    0.5754
+   ],
+   [
+    -0.5,
+    1.245,
+    0.5754
+   ]
+  ]
  },
  {
   "id": "acc_rear_spoiler",
@@ -65,7 +158,19 @@
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 580
+  "triangles": 694,
+  "supports": [
+   [
+    0.26,
+    1.2734,
+    -1.1
+   ],
+   [
+    -0.26,
+    1.2734,
+    -1.1
+   ]
+  ]
  },
  {
   "id": "acc_mud_flaps",
@@ -79,7 +184,29 @@
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 1000
+  "triangles": 2200,
+  "supports": [
+   [
+    0.595,
+    0.4666,
+    0.816
+   ],
+   [
+    -0.595,
+    0.4666,
+    0.816
+   ],
+   [
+    0.6175,
+    0.5187,
+    -1.654
+   ],
+   [
+    -0.6175,
+    0.5187,
+    -1.654
+   ]
+  ]
  },
  {
   "id": "acc_exhaust_sport",
@@ -92,7 +219,19 @@
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 1144
+  "triangles": 2000,
+  "supports": [
+   [
+    -0.172,
+    0.5301,
+    -1.74
+   ],
+   [
+    0.172,
+    0.5301,
+    -1.74
+   ]
+  ]
  },
  {
   "id": "acc_antenna",
@@ -105,6 +244,13 @@
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
-  "triangles": 280
+  "triangles": 496,
+  "supports": [
+   [
+    -0.6262,
+    0.776,
+    0.93
+   ]
+  ]
  }
 ]

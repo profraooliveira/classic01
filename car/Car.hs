@@ -33,15 +33,15 @@ package car {
     };
 
     /**
-     * Where the add-on files sit on this body: they were modelled for an earlier shell, so each one is
-     * nudged (metres, car space; scaleZ stretches a part that has one piece at each axle).
+     * Where the add-on files sit on this body: the tube bumper was modelled for an earlier shell, so it
+     * is nudged (metres, car space). Accessory files are already seated on this one.
      */
     private static const FIT:Object = {
-      tube_front: {y: -0.11, z: 0.2}, tube_rear: {y: -0.1, z: 0.02},
-      acc_fog_lights: {y: -0.02, z: 0.11}, acc_sun_visor: {y: 0, z: 0.16},
-      acc_rear_spoiler: {y: -0.04, z: 0}, acc_mud_flaps: {y: 0, z: 0.14, scaleZ: 1.032},
-      acc_exhaust_sport: {y: -0.08, z: 0}, acc_roof_rack: {y: -0.01, z: 0}, acc_roof_luggage: {y: -0.01, z: 0}
+      tube_front: {y: -0.11, z: 0.2}, tube_rear: {y: -0.1, z: 0.02}
     };
+
+    /** the fog lamps are modelled standing on the blade bumper; the tube one is this much taller */
+    private static const TUBE_TOP:Number = 0.04;
 
     public var root:Object3D;
     private var env:EnvironmentMap;
@@ -63,6 +63,7 @@ package car {
     private var bumpers:Object = {};
     private var openings:Object = {};
     private var accessories:Object = {};
+    private var fogBase:Number;
 
     private var marked:Array = [];
     private var originals:Array = [];
@@ -122,6 +123,7 @@ package car {
       var node:Object3D = part.findChild(id);
       node.y -= bodyBase;
       place(node, id);
+      if (id == "acc_fog_lights") fogBase = node.y;
       node.visible = false;
       body.addChild(node);
       accessories[id] = node;
@@ -133,7 +135,6 @@ package car {
       if (!fit) return;
       node.y += fit.y;
       node.z += fit.z;
-      if (fit.scaleZ) node.scaleZ = fit.scaleZ;
     }
 
     public function apply(config:Config):void {
@@ -156,6 +157,7 @@ package car {
         for each (var bumper:Object3D in bumpers[kind]) bumper.visible = kind == config.bumper;
       }
       for (var id:String in accessories) accessories[id].visible = Boolean(config.accessories[id]);
+      if (accessories.acc_fog_lights) accessories.acc_fog_lights.y = fogBase + (config.bumper == "tube" ? TUBE_TOP : 0);
     }
 
     /** Swaps what the paint, glass and chrome reflect. */
