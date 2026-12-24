@@ -1,0 +1,110 @@
+[
+ {
+  "id": "acc_roof_rack",
+  "file": "acc_roof_rack.glb",
+  "label": "Roof rack",
+  "materials": [
+   "chrome",
+   "rubber"
+  ],
+  "requires": [],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 1604
+ },
+ {
+  "id": "acc_roof_luggage",
+  "file": "acc_roof_luggage.glb",
+  "label": "Roof luggage",
+  "materials": [
+   "chrome",
+   "interior_fabric",
+   "interior_plastic"
+  ],
+  "requires": [
+   "acc_roof_rack"
+  ],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 2312
+ },
+ {
+  "id": "acc_fog_lights",
+  "file": "acc_fog_lights.glb",
+  "label": "Fog lights",
+  "materials": [
+   "chrome",
+   "light_clear"
+  ],
+  "requires": [],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 1240
+ },
+ {
+  "id": "acc_sun_visor",
+  "file": "acc_sun_visor.glb",
+  "label": "Sun visor",
+  "materials": [
+   "chrome",
+   "paint"
+  ],
+  "requires": [],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 620
+ },
+ {
+  "id": "acc_rear_spoiler",
+  "file": "acc_rear_spoiler.glb",
+  "label": "Rear spoiler",
+  "materials": [
+   "paint",
+   "rubber"
+  ],
+  "requires": [],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 580
+ },
+ {
+  "id": "acc_mud_flaps",
+  "file": "acc_mud_flaps.glb",
+  "label": "Mud flaps",
+  "materials": [
+   "chrome",
+   "rubber",
+   "underbody"
+  ],
+  "requires": [],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 1000
+ },
+ {
+  "id": "acc_exhaust_sport",
+  "file": "acc_exhaust_sport.glb",
+  "label": "Sport exhaust",
+  "materials": [
+   "chrome",
+   "underbody"
+  ],
+  "requires": [],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 1144
+ },
+ {
+  "id": "acc_antenna",
+  "file": "acc_antenna.glb",
+  "label": "Antenna",
+  "materials": [
+   "chrome",
+   "rubber"
+  ],
+  "requires": [],
+  "incompatible": [],
+  "attach": "suspension_body",
+  "triangles": 280
+ }
+]
