@@ -38,6 +38,8 @@
       .row.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .places button { padding: 3px 3px 4px; font-size: 12px; line-height: 1.2; }
       .places img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; margin-bottom: 4px; pointer-events: none; }
+      .places .clear { display: block; aspect-ratio: 3 / 2; border-radius: 4px; margin-bottom: 4px; pointer-events: none;
+                       background: repeating-conic-gradient(#8b909a 0 25%, #c3c7ce 0 50%) 0 0/16px 16px; }
       .places button.busy { opacity: .55; cursor: progress; }
       .places button.busy img { animation: waiting .8s ease-in-out infinite alternate; }
       @keyframes waiting { to { opacity: .35; } }
@@ -76,7 +78,7 @@
             <p>Car body based on "VW Beetle" by parasar (Blend Swap; original title quoted for attribution only), CC BY 4.0, modified.</p>
             <p>Model: <a href="https://www.blendswap.com/blend/22856" target="_blank" rel="noopener">https://www.blendswap.com/blend/22856</a></p>
             <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
-            <p>Photo studios: Poly Haven, CC0.</p>
+            <p>Studios and places: Poly Haven, CC0.</p>
           </div>
         </details>
         <button id="capture" type="button" title="Save a picture of the car">
@@ -91,6 +93,12 @@
           <button type="button" data-value="sunset"><img src="assets/env/thumbs/sunset.png" alt="" />Sunset</button>
           <button type="button" data-value="night"><img src="assets/env/thumbs/night.png" alt="" />Night</button>
           <button type="button" data-value="white_studio"><img src="assets/env/thumbs/white_studio.png" alt="" />White studio</button>
+          <button type="button" data-value="spiaggia_di_mondello"><img src="assets/env/thumbs/spiaggia_di_mondello.jpg" alt="" />Beach</button>
+          <button type="button" data-value="zwartkops_straight_afternoon"><img src="assets/env/thumbs/zwartkops_straight_afternoon.jpg" alt="" />Track</button>
+          <button type="button" data-value="rural_asphalt_road"><img src="assets/env/thumbs/rural_asphalt_road.jpg" alt="" />Road</button>
+          <button type="button" data-value="german_town_street"><img src="assets/env/thumbs/german_town_street.jpg" alt="" />Town</button>
+          <button type="button" data-value="dirt_bike_track_01"><img src="assets/env/thumbs/dirt_bike_track_01.jpg" alt="" />Dirt</button>
+          <button type="button" data-value="no_background" title="Capture saves a transparent PNG"><span class="clear"></span>No background</button>
         </div>
         <h2>Paint</h2>
         <div id="paints" class="row swatches"></div>
@@ -105,7 +113,19 @@
         <div id="wheels" class="row">
           <button type="button" data-value="classic">Original</button><button type="button" data-value="steel">Steel</button>
           <button type="button" data-value="spoke">Spoke</button><button type="button" data-value="dish">Dish</button>
+          <button type="button" data-value="five">Five spoke</button><button type="button" data-value="wire">Wire</button>
+          <button type="button" data-value="slot">Slotted</button><button type="button" data-value="smooth">Smoothie</button>
         </div>
+        <h2>Rim size <span id="rimSizeValue"></span>″</h2>
+        <input id="rimSize" type="range" step="1" aria-label="Rim size" />
+        <h2>Tyre profile <span id="profileValue"></span></h2>
+        <input id="profile" type="range" step="5" aria-label="Tyre profile" />
+        <h2>Tyre width <span id="tyreWidthValue"></span> mm</h2>
+        <input id="tyreWidth" type="range" step="10" aria-label="Tyre width" />
+        <h2>Offset <span id="offsetValue"></span> mm</h2>
+        <input id="offset" type="range" step="5" aria-label="Offset" />
+        <h2>Camber <span id="camberValue"></span>°</h2>
+        <input id="camber" type="range" step="1" aria-label="Camber" />
         <h2>Bumpers</h2>
         <div id="bumpers" class="row">
           <button type="button" data-value="blade">Original</button><button type="button" data-value="tube">Tubular</button>

@@ -59,7 +59,7 @@ package car {
 
     /** wheel style → the four groups of meshes, one per wheel node */
     private var wheelSets:Object = {};
-    private var wheelStyle:String = "classic";
+    private var fitment:Fitment = new Fitment();
     private var bumpers:Object = {};
     private var openings:Object = {};
     private var accessories:Object = {};
@@ -84,8 +84,23 @@ package car {
         while (wheel.numChildren) holder.addChild(wheel.getChildAt(0));
         wheel.addChild(holder);
         originals4.push(holder);
+        fitment.addCorner(wheel, originals4.length % 2 == 1 ? 1 : -1);
+        fitment.addWheel("classic", holder);
       }
       wheelSets["classic"] = originals4;
+      fitment.addShell(body);
+    }
+
+    /** The wheel values on the car and the rules that held any of them back. */
+    public function get fitted():Object {
+      return fitment.result;
+    }
+
+    /** 1 is the glass as it mirrors in the studio. */
+    public function set glassShine(value:Number):void {
+      glass.reflectivity = value;
+      // the flat windscreen would turn white when the sun glints on it
+      glass.specular = 0.9 * value;
     }
 
     /** Registers an alternative wheel: a left wheel modelled at the origin. */
@@ -99,6 +114,7 @@ package car {
         holder.visible = false;
         root.findChild(WHEEL_NODES[i]).addChild(holder);
         set.push(holder);
+        fitment.addWheel(style, holder);
       }
       wheelSets[style] = set;
     }
@@ -149,7 +165,8 @@ package car {
       headLens.emissive = config.lights ? 1.3 : 0;
       tailLens.emissive = config.lights ? 1.6 : 0;
       amberLens.emissive = config.lights ? 1.1 : 0;
-      body.y = bodyBase + config.height / 100;
+      // the body rises with the hubs, so the tyres stay on the ground under the same arches
+      body.y = bodyBase + config.height / 100 + fitment.apply(config);
       for (var style:String in wheelSets) {
         for each (var wheel:Object3D in wheelSets[style]) wheel.visible = style == config.wheels;
       }

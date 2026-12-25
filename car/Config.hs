@@ -7,13 +7,19 @@ package car {
     public static const PAINTS:Array = [0x1f6fa8, 0xb3151c, 0xe2641f, 0xe9b51f, 0x2f7d46, 0x17968f,
       0x14264f, 0x6b2d7b, 0xd96b8c, 0xefe7d3, 0x8b9096, 0x111214];
     public static const RIMS:Array = [0xdcd8c6, 0xf4f4f4, 0x1b1c1f, 0xc9a227, 0xb3151c, 0x7f8790];
-    public static const WHEELS:Array = ["classic", "steel", "spoke", "dish"];
+    public static const WHEELS:Array = ["classic", "steel", "spoke", "dish", "five", "wire", "slot", "smooth"];
     public static const BUMPERS:Array = ["blade", "tube"];
 
     public var paint:uint;
     public var metallic:Boolean;
     public var rim:uint;
     public var wheels:String;
+    /** wheel fitment, ranges in Fitment.LIMITS: inches, % of width, mm, mm, degrees */
+    public var rimSize:int;
+    public var profile:int;
+    public var tyreWidth:int;
+    public var offset:int;
+    public var camber:int;
     public var bumper:String;
     /** suspension offset in centimetres */
     public var height:int;
@@ -35,6 +41,7 @@ package car {
       metallic = false;
       rim = RIMS[0];
       wheels = "classic";
+      for (var key:String in Fitment.DEFAULTS) this[key] = Fitment.DEFAULTS[key];
       bumper = "blade";
       height = 0;
       tint = 20;
@@ -50,6 +57,11 @@ package car {
       metallic = Math.random() < 0.5;
       rim = any(RIMS);
       wheels = any(WHEELS);
+      rimSize = between("rimSize", 1);
+      profile = between("profile", 5);
+      tyreWidth = between("tyreWidth", 10);
+      offset = between("offset", 5);
+      camber = between("camber", 1);
       bumper = any(BUMPERS);
       height = int(Math.random() * 14) - 5;
       tint = int(Math.random() * 90);
@@ -60,6 +72,7 @@ package car {
       var so:SharedObject = stored();
       if (!so) return;
       so.data.setup = {paint: paint, metallic: metallic, rim: rim, wheels: wheels, bumper: bumper,
+        rimSize: rimSize, profile: profile, tyreWidth: tyreWidth, offset: offset, camber: camber,
         height: height, tint: tint, lights: lights, showroom: showroom, open: open,
         environment: environment, accessories: accessories};
       // storage may be full or blocked: the game keeps working, it just doesn't remember
@@ -80,6 +93,11 @@ package car {
         return SharedObject.getLocal("classic01-setup");
       } catch (error:Error) {}
       return null;
+    }
+
+    private function between(key:String, step:int):int {
+      var range:Array = Fitment.LIMITS[key];
+      return range[0] + step * int(Math.random() * ((range[1] - range[0]) / step + 1));
     }
 
     private function any(list:Array):* {
