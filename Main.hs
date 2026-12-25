@@ -7,16 +7,17 @@ package {
   import htmlscript.geom.Vector3D;
   import htmlscript.net.URLLoader;
   import htmlscript.net.URLRequest;
-  import htmlscript.scene3d.ColorMaterial;
   import htmlscript.scene3d.EnvironmentMap;
   import htmlscript.scene3d.GLTFLoader;
   import htmlscript.scene3d.Mesh;
   import htmlscript.scene3d.MouseEvent3D;
   import htmlscript.scene3d.Object3D;
   import htmlscript.scene3d.OrbitController;
+  import htmlscript.scene3d.PlaneGeometry;
   import htmlscript.scene3d.SkyBox;
   import htmlscript.scene3d.View3D;
   import car.Accessories;
+  import car.Backdrop;
   import car.Car;
   import car.Config;
   import car.Environments;
@@ -28,8 +29,13 @@ package {
     public static var current:Main;
     private static const MODELS:Object = {
       classic: "assets/classic01.glb", steel: "assets/parts/wheel_steel.glb", spoke: "assets/parts/wheel_spoke.glb",
-      dish: "assets/parts/wheel_dish.glb", tube: "assets/parts/bumper_tube.glb"
+      dish: "assets/parts/wheel_dish.glb", five: "assets/parts/wheel_five.glb",
+      wire: "assets/parts/wheel_wire.glb", slot: "assets/parts/wheel_slot.glb", smooth: "assets/parts/wheel_smooth.glb", tube: "assets/parts/bumper_tube.glb"
     };
+
+    /** highest the camera goes, in degrees: over the platform and in a photographed place */
+    private static const STUDIO_TILT:Number = 70;
+    private static const OUTDOOR_TILT:Number = 15;
 
     public var config:Config = new Config();
     /** rendered frames, read by the capture tool to measure FPS */
@@ -41,7 +47,12 @@ package {
     private var turntable:Object3D;
     private var car:Car;
     private var environments:Environments = new Environments();
-    private var floor:ColorMaterial;
+    private var studio:Studio;
+    private var backdrop:Backdrop = new Backdrop();
+    private var backdropMesh:Mesh;
+    /** camera tilt to go back to after leaving a photographed place */
+    private var studioTilt:Number = 0;
+    private var outdoors:Boolean;
     private var initialMap:EnvironmentMap;
     /** environment on screen, and the one being fetched */
     private var shown:String = "";
@@ -66,14 +77,20 @@ package {
       addChild(view);
 
       turntable = view.scene.addChild(new Object3D());
-      floor = Studio.build(turntable);
+      studio = new Studio(view.scene, turntable);
+      backdrop.camera = view.camera;
+      backdrop.view = view;
+      backdropMesh = new Mesh(new PlaneGeometry(2, 2), backdrop);
+      backdropMesh.mouseEnabled = false;
+      backdropMesh.visible = false;
+      view.scene.addChild(backdropMesh);
 
       view.camera.x = 4.6;
       view.camera.y = 2.7;
       view.camera.z = 6.4;
       orbit = new OrbitController(view.camera, new Vector3D(0, 0.68, 0));
       orbit.minTiltAngle = 2;
-      orbit.maxTiltAngle = 70;
+      orbit.maxTiltAngle = STUDIO_TILT;
       orbit.minDistance = 4.2;
       orbit.maxDistance = 16;
       orbit.distance = stage.stageWidth < stage.stageHeight * 1.2 ? 11.5 : 8.8;
@@ -116,9 +133,34 @@ package {
       view.scene.light.intensity = look.intensity;
       view.scene.light.ambient = look.ambient;
       view.scene.light.ambientColor = look.fill;
-      floor.color = look.floor;
-      floor.specular = look.shine;
-      if (car) car.setEnvironment(map);
+      var open:Boolean = Boolean(look.pano || look.none);
+      studio.platform.visible = !open;
+      studio.material.color = look.floor;
+      studio.material.specular = look.shine;
+      studio.cast(look.x, look.y, look.z, look.pano ? look.sunShadow : 0);
+      // look across the place rather than down at it: past OUTDOOR_TILT the horizon leaves the picture
+      // and the place with it
+      orbit.maxTiltAngle = look.pano ? OUTDOOR_TILT : STUDIO_TILT;
+      if (Boolean(look.pano) != outdoors) {
+        outdoors = Boolean(look.pano);
+        if (outdoors) studioTilt = orbit.tiltAngle;
+        orbit.tiltAngle = outdoors ? Math.min(orbit.tiltAngle, 6) : studioTilt;
+      }
+      backdropMesh.visible = open;
+      backdrop.mode = look.pano ? Backdrop.PANORAMA : Backdrop.CHECKER;
+      backdrop.turn = look.pano ? look.turn : 0;
+      if (look.pano) {
+        backdrop.tile = look.tile;
+        backdrop.lift = look.lift || 0;
+        backdrop.near = look.near || 8.5;
+        backdrop.far = look.far || 24;
+        backdrop.ground = environments.ground(id);
+      }
+      backdrop.panorama = look.pano ? environments.image(id) : null;
+      if (car) {
+        car.setEnvironment(map);
+        car.glassShine = look.glass || 1;
+      }
       document.body.setAttribute("data-tone", look.tone);
     }
 
@@ -147,7 +189,8 @@ package {
       if (!ready) return;
       car.clearMark();
       notify("");
-      Snapshot.take(view, notify);
+      // without a background the picture is cut out, with a transparent PNG
+      Snapshot.take(view, Environments.settings(shown).none ? backdrop : null, notify);
     }
 
     /** Short message over the view; also clears a part highlight after a while. */
@@ -219,7 +262,8 @@ package {
     private function loaded():void {
       if (--pending > 0) return;
       car = new Car(models.classic, initialMap);
-      for each (var style:String in ["steel", "spoke", "dish"]) car.addWheelStyle(style, models[style]);
+if (Environments.settings(shown).pano) car.glassShine = Environments.settings(shown).glass || 1;
+      for each (var style:String in Config.WHEELS.slice(1)) car.addWheelStyle(style, models[style]);
       car.addBumper("tube", models.tube);
       turntable.addChild(car.root);
       car.root.addEventListener(MouseEvent3D.CLICK, onPart);
@@ -239,7 +283,7 @@ package {
       if (markTime > 0) notify("");
       car.apply(config);
       config.save();
-      if (Panel.current) Panel.current.sync(config);
+      if (Panel.current) Panel.current.sync(config, car.fitted);
     }
 
     public function reset():void {
@@ -275,6 +319,7 @@ package {
       frames++;
       car.animate(config);
       if (config.showroom) turntable.rotationY += 0.25;
+      studio.sunShadow.rotationY = turntable.rotationY;
       if (markTime > 0 && --markTime == 0) {
         car.clearMark();
         if (Panel.current) Panel.current.showPart("");

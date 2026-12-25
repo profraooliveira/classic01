@@ -10,6 +10,15 @@ Licence pages: https://polyhaven.com/license and https://docs.ambientcg.com/lice
 | brown_photostudio_02 | Poly Haven (Sergej Majboroda) | https://polyhaven.com/a/brown_photostudio_02 | CC0 1.0 | 2026-12-24 | HDR 2048x1024; cube 6x512; thumb 1024x512 |
 | abandoned_parking | Poly Haven (Sergej Majboroda) | https://polyhaven.com/a/abandoned_parking | CC0 1.0 | 2026-12-24 | HDR 2048x1024; cube 6x512; thumb 1024x512 |
 | parking_garage | Poly Haven (Greg Zaal, Rico Cilliers) | https://polyhaven.com/a/parking_garage | CC0 1.0 | 2026-12-24 | HDR 2048x1024; cube 6x512; thumb 1024x512 |
+| spiaggia_di_mondello | Poly Haven (Andreas Mischok) | https://polyhaven.com/a/spiaggia_di_mondello | CC0 1.0 | 2026-12-24 | HDR 4096x2048; tonemapped panorama 4096x2048 JPG, parked cars retouched out; thumb 240x160 |
+| zwartkops_straight_afternoon | Poly Haven (Dimitrios Savva, Jarod Guest) | https://polyhaven.com/a/zwartkops_straight_afternoon | CC0 1.0 | 2026-12-24 | HDR 4096x2048; tonemapped panorama 4096x2048 JPG; thumb 240x160 |
+| rural_asphalt_road | Poly Haven (Alexander Scholten) | https://polyhaven.com/a/rural_asphalt_road | CC0 1.0 | 2026-12-24 | HDR 4096x2048; tonemapped panorama 4096x2048 JPG; thumb 240x160 |
+| german_town_street | Poly Haven (Alexander Scholten) | https://polyhaven.com/a/german_town_street | CC0 1.0 | 2026-12-24 | HDR 4096x2048; tonemapped panorama 4096x2048 JPG, company signs and truck logo painted over; thumb 240x160 |
+| dirt_bike_track_01 | Poly Haven (Sergej Majboroda) | https://polyhaven.com/a/dirt_bike_track_01 | CC0 1.0 | 2026-12-24 | HDR 4096x2048; tonemapped panorama 4096x2048 JPG; thumb 240x160 |
+| Ground054 (ground of spiaggia_di_mondello) | ambientCG | https://ambientcg.com/view?id=Ground054 | CC0 1.0 | 2026-12-24 | 1024x1024 JPG, recoloured to match the photo, normal map baked in |
+| Ground048 (ground of dirt_bike_track_01) | ambientCG | https://ambientcg.com/view?id=Ground048 | CC0 1.0 | 2026-12-24 | 1024x1024 JPG, recoloured to match the photo, normal map baked in |
+| Asphalt015 (ground of rural_asphalt_road) | ambientCG | https://ambientcg.com/view?id=Asphalt015 | CC0 1.0 | 2026-12-24 | 1024x1024 JPG, recoloured to match the photo, normal map baked in |
+| Asphalt031 (ground of zwartkops_straight_afternoon, german_town_street) | ambientCG | https://ambientcg.com/view?id=Asphalt031 | CC0 1.0 | 2026-12-24 | 1024x1024 JPG, recoloured to match the photo, normal map baked in |
 | Leather037 | ambientCG | https://ambientcg.com/view?id=Leather037 | CC0 1.0 | 2026-12-24 | 1024x1024 (color, normal, roughness) |
 | Leather030 | ambientCG | https://ambientcg.com/view?id=Leather030 | CC0 1.0 | 2026-12-24 | 1024x1024 (color, normal, roughness) |
 | Fabric083 | ambientCG | https://ambientcg.com/view?id=Fabric083 | CC0 1.0 | 2026-12-24 | 1024x1024 (color, normal, roughness) |

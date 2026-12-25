@@ -9,6 +9,7 @@ package ui {
   import htmlscript.html.HtmlText;
   import car.Accessories;
   import car.Config;
+  import car.Fitment;
 
   public class Panel extends HtmlSprite {
     public static var current:Panel;
@@ -22,6 +23,11 @@ package ui {
     public var wheels:HtmlSprite;
     public var bumpers:HtmlSprite;
     public var accessories:HtmlSprite;
+    public var rimSize:HtmlInput;
+    public var profile:HtmlInput;
+    public var tyreWidth:HtmlInput;
+    public var offset:HtmlInput;
+    public var camber:HtmlInput;
     public var rideHeight:HtmlInput;
     public var tint:HtmlInput;
     public var toggles:HtmlSprite;
@@ -42,6 +48,12 @@ package ui {
         group.addEventListener(MouseEvent.CLICK, onChoice);
       }
       paintPicker.addEventListener("input", onSlide);
+      for each (var slider:HtmlInput in fitmentSliders()) {
+        var key:String = slider.getAttribute("id");
+        slider.setAttribute("min", String(Fitment.LIMITS[key][0]));
+        slider.setAttribute("max", String(Fitment.LIMITS[key][1]));
+        slider.addEventListener("input", onSlide);
+      }
       rideHeight.addEventListener("input", onSlide);
       tint.addEventListener("input", onSlide);
       capture.addEventListener(MouseEvent.CLICK, onCapture);
@@ -79,17 +91,22 @@ package ui {
     }
 
     /** Reflects the configuration in the controls. */
-    public function sync(config:Config):void {
+    public function sync(config:Config, fitted:Object):void {
       removeClass("loading");
       paintPicker.value = hex(config.paint);
       rideHeight.value = String(config.height);
+      for each (var slider:HtmlInput in fitmentSliders()) {
+        var key:String = slider.getAttribute("id");
+        slider.value = String(config[key]);
+        Html.all("#" + key + "Value")[0].text = fitmentLabel(config[key], key, fitted.limited);
+      }
       tint.value = String(config.tint);
       press(environments, config.environment);
       listAccessories();
-      for each (var fitted:HtmlObject in Html.all("#accessories button")) {
-        var on:Boolean = Boolean(config.accessories[fitted.getAttribute("data-value")]);
-        fitted.toggleClass("on", on);
-        fitted.setAttribute("aria-pressed", String(on));
+      for each (var accessory:HtmlObject in Html.all("#accessories button")) {
+        var on:Boolean = Boolean(config.accessories[accessory.getAttribute("data-value")]);
+        accessory.toggleClass("on", on);
+        accessory.setAttribute("aria-pressed", String(on));
       }
       press(paints, String(config.paint));
       press(rims, String(config.rim));
@@ -155,8 +172,21 @@ package ui {
       var input:Object = e.currentTarget;
       if (input == paintPicker) main.config.paint = parseInt(paintPicker.value.substr(1), 16);
       else if (input == rideHeight) main.config.height = int(rideHeight.value);
-      else main.config.tint = int(tint.value);
+      else if (input == tint) main.config.tint = int(tint.value);
+      else main.config[input.getAttribute("id")] = int(input.value);
       main.refresh();
+    }
+
+    /** The chosen value and, when a rule holds it back, the one on the car. */
+    private function fitmentLabel(chosen:int, field:String, limited:Array):String {
+      for each (var item:Object in limited) {
+        if (item.field == field) return Math.round(item.applied * 10) / 10 + " (asked " + chosen + ")";
+      }
+      return String(chosen);
+    }
+
+    private function fitmentSliders():Array {
+      return [rimSize, profile, tyreWidth, offset, camber];
     }
 
     private function onCapture(e:MouseEvent):void {
