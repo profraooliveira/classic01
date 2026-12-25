@@ -9,6 +9,8 @@ package car {
     public static const RIMS:Array = [0xdcd8c6, 0xf4f4f4, 0x1b1c1f, 0xc9a227, 0xb3151c, 0x7f8790];
     public static const WHEELS:Array = ["classic", "steel", "spoke", "dish", "five", "wire", "slot", "smooth"];
     public static const BUMPERS:Array = ["blade", "tube"];
+    /** [min, max] of the sliders that are not wheel fitment (those are in Fitment.LIMITS) */
+    public static const RANGES:Object = {height: [-5, 8], tint: [0, 100]};
 
     public var paint:uint;
     public var metallic:Boolean;
@@ -20,6 +22,8 @@ package car {
     public var tyreWidth:int;
     public var offset:int;
     public var camber:int;
+    /** light ring on the tyre flanks, with any wheel style */
+    public var whitewall:Boolean;
     public var bumper:String;
     /** suspension offset in centimetres */
     public var height:int;
@@ -42,6 +46,7 @@ package car {
       rim = RIMS[0];
       wheels = "classic";
       for (var key:String in Fitment.DEFAULTS) this[key] = Fitment.DEFAULTS[key];
+      whitewall = false;
       bumper = "blade";
       height = 0;
       tint = 20;
@@ -62,6 +67,7 @@ package car {
       tyreWidth = between("tyreWidth", 10);
       offset = between("offset", 5);
       camber = between("camber", 1);
+      whitewall = Math.random() < 0.3;
       bumper = any(BUMPERS);
       height = int(Math.random() * 14) - 5;
       tint = int(Math.random() * 90);
@@ -73,7 +79,7 @@ package car {
       if (!so) return;
       so.data.setup = {paint: paint, metallic: metallic, rim: rim, wheels: wheels, bumper: bumper,
         rimSize: rimSize, profile: profile, tyreWidth: tyreWidth, offset: offset, camber: camber,
-        height: height, tint: tint, lights: lights, showroom: showroom, open: open,
+        height: height, tint: tint, whitewall: whitewall, lights: lights, showroom: showroom, open: open,
         environment: environment, accessories: accessories};
       // storage may be full or blocked: the game keeps working, it just doesn't remember
       try {
@@ -81,11 +87,41 @@ package car {
       } catch (error:Error) {}
     }
 
+    /** Anything can be in storage: a value that cannot be used leaves the default. */
     public function restore():void {
       var so:SharedObject = stored();
-      var saved:Object = so ? so.data.setup : null;
+      var saved:Object = so && so.data ? so.data.setup : null;
       if (!saved) return;
-      for (var key:String in saved) this[key] = saved[key];
+      paint = number(saved.paint, paint);
+      rim = number(saved.rim, rim);
+      wheels = oneOf(saved.wheels, WHEELS, wheels);
+      bumper = oneOf(saved.bumper, BUMPERS, bumper);
+      for (var key:String in Fitment.DEFAULTS) this[key] = Fitment.withinRange(key, number(saved[key], this[key]));
+      height = inRange("height", number(saved.height, height));
+      tint = inRange("tint", number(saved.tint, tint));
+      metallic = flag(saved.metallic, metallic);
+      whitewall = flag(saved.whitewall, whitewall);
+      lights = flag(saved.lights, lights);
+      showroom = flag(saved.showroom, showroom);
+      if (typeof saved.environment == "string") environment = saved.environment;
+      if (saved.open && typeof saved.open == "object") open = saved.open;
+      if (saved.accessories && typeof saved.accessories == "object") accessories = saved.accessories;
+    }
+
+    private function number(value:*, fallback:Number):Number {
+      return typeof value == "number" && isFinite(value) ? value : fallback;
+    }
+
+    private function flag(value:*, fallback:Boolean):Boolean {
+      return typeof value == "boolean" ? value : fallback;
+    }
+
+    private function oneOf(value:*, list:Array, fallback:String):String {
+      return list.indexOf(value) >= 0 ? value : fallback;
+    }
+
+    private function inRange(field:String, value:Number):Number {
+      return Math.max(RANGES[field][0], Math.min(RANGES[field][1], value));
     }
 
     private function stored():SharedObject {

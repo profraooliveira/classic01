@@ -3,6 +3,7 @@ package car {
   import htmlscript.scene3d.ChromeMaterial;
   import htmlscript.scene3d.ColorMaterial;
   import htmlscript.scene3d.EnvironmentMap;
+  import htmlscript.scene3d.Geometry;
   import htmlscript.scene3d.GlassMaterial;
   import htmlscript.scene3d.Material;
   import htmlscript.scene3d.Mesh;
@@ -56,6 +57,10 @@ package car {
     private var tailLens:ColorMaterial;
     private var amberLens:ColorMaterial;
     private var shared:Object = {};
+    private var whiteRubber:ColorMaterial;
+    /** one per tyre geometry, and the ring meshes of every corner and wheel style that wear them */
+    private var walls:Array = [];
+    private var rings:Array = [];
 
     /** wheel style → the four groups of meshes, one per wheel node */
     private var wheelSets:Object = {};
@@ -86,6 +91,7 @@ package car {
         originals4.push(holder);
         fitment.addCorner(wheel, originals4.length % 2 == 1 ? 1 : -1);
         fitment.addWheel("classic", holder);
+        addRing(holder, originals4.length % 2 == 1 ? 1 : -1);
       }
       wheelSets["classic"] = originals4;
       fitment.addShell(body);
@@ -115,8 +121,49 @@ package car {
         root.findChild(WHEEL_NODES[i]).addChild(holder);
         set.push(holder);
         fitment.addWheel(style, holder);
+        // modelled as a left wheel; the right ones are turned round, ring and all
+        addRing(holder, 1);
       }
       wheelSets[style] = set;
+    }
+
+    /** Hangs a whitewall ring, hidden, under each tyre mesh of one wheel. */
+    private function addRing(holder:Object3D, side:int):void {
+      var tyres:Array = [];
+      var rims:Array = [];
+      collect(holder, "", tyres, rims);
+      var rimRadius:Number = 0;
+      for each (var rim:Mesh in rims) {
+        var positions:* = rim.geometry.positions;
+        for (var i:int = 0; i < positions.length; i += 3) {
+          rimRadius = Math.max(rimRadius, Math.sqrt(positions[i + 1] * positions[i + 1] + positions[i + 2] * positions[i + 2]));
+        }
+      }
+      for each (var tyre:Mesh in tyres) {
+        var ring:Mesh = new Mesh(wallOf(tyre.geometry, side, rimRadius).geometry, whiteRubber);
+        ring.name = "whitewall";
+        ring.visible = false;
+        tyre.addChild(ring);
+        rings.push(ring);
+      }
+    }
+
+    private function collect(node:Object3D, part:String, tyres:Array, rims:Array):void {
+      if (/_tire$/.test(node.name)) part = "tyre";
+      else if (/_rim$/.test(node.name)) part = "rim";
+      var mesh:Mesh = node as Mesh;
+      if (mesh && part == "tyre") tyres.push(mesh);
+      else if (mesh && part == "rim") rims.push(mesh);
+      for (var i:int = 0; i < node.numChildren; i++) collect(node.getChildAt(i), part, tyres, rims);
+    }
+
+    private function wallOf(tyre:Geometry, side:int, rimRadius:Number):Whitewall {
+      for each (var known:Whitewall in walls) {
+        if (known.tyre == tyre) return known;
+      }
+      var wall:Whitewall = new Whitewall(tyre, side, rimRadius);
+      walls.push(wall);
+      return wall;
     }
 
     public function addBumper(style:String, part:Object3D):void {
@@ -170,6 +217,11 @@ package car {
       for (var style:String in wheelSets) {
         for each (var wheel:Object3D in wheelSets[style]) wheel.visible = style == config.wheels;
       }
+      var fit:Object = fitment.result.applied;
+      var rimScale:Number = fit.rimSize / Fitment.DEFAULTS.rimSize;
+      var sidewall:Number = Fitment.sidewallRatio(fit.profile, fit.tyreWidth);
+      for each (var wall:Whitewall in walls) wall.shape(rimScale, sidewall);
+      for each (var ring:Mesh in rings) ring.visible = config.whitewall;
       for (var kind:String in bumpers) {
         for each (var bumper:Object3D in bumpers[kind]) bumper.visible = kind == config.bumper;
       }
@@ -275,6 +327,7 @@ package car {
       shared["light_red"] = tailLens;
       shared["light_amber"] = amberLens;
       shared["rubber"] = matte(0x18181a, 0.12);
+      whiteRubber = matte(0xe8e4d8, 0.12);
       shared["underbody"] = matte(0x101012, 0.03);
       shared["interior_plastic"] = matte(0x2b2826, 0.15);
       shared["interior_fabric"] = matte(0x9a6a45, 0.03);
