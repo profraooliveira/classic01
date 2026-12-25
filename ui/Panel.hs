@@ -22,6 +22,7 @@ package ui {
     public var rims:HtmlSprite;
     public var wheels:HtmlSprite;
     public var bumpers:HtmlSprite;
+    public var tyres:HtmlSprite;
     public var accessories:HtmlSprite;
     public var rimSize:HtmlInput;
     public var profile:HtmlInput;
@@ -44,7 +45,7 @@ package ui {
       current = this;
       swatches(paints, Config.PAINTS);
       swatches(rims, Config.RIMS);
-      for each (var group:HtmlSprite in [environments, paints, finish, rims, wheels, bumpers, accessories, toggles, openings]) {
+      for each (var group:HtmlSprite in [environments, paints, finish, rims, wheels, tyres, bumpers, accessories, toggles, openings]) {
         group.addEventListener(MouseEvent.CLICK, onChoice);
       }
       paintPicker.addEventListener("input", onSlide);
@@ -53,6 +54,11 @@ package ui {
         slider.setAttribute("min", String(Fitment.LIMITS[key][0]));
         slider.setAttribute("max", String(Fitment.LIMITS[key][1]));
         slider.addEventListener("input", onSlide);
+      }
+      for (var name:String in Config.RANGES) {
+        var limited:HtmlInput = name == "height" ? rideHeight : tint;
+        limited.setAttribute("min", String(Config.RANGES[name][0]));
+        limited.setAttribute("max", String(Config.RANGES[name][1]));
       }
       rideHeight.addEventListener("input", onSlide);
       tint.addEventListener("input", onSlide);
@@ -116,6 +122,11 @@ package ui {
       var item:HtmlObject;
       for each (item in Html.all("#toggles button")) {
         item.toggleClass("on", config[item.getAttribute("data-value")]);
+      }
+      for each (item in Html.all("#tyres button")) {
+        var fittedOn:Boolean = config[item.getAttribute("data-value")];
+        item.toggleClass("on", fittedOn);
+        item.setAttribute("aria-pressed", String(fittedOn));
       }
       for each (item in Html.all("#openings button")) {
         item.toggleClass("on", Boolean(config.open[item.getAttribute("data-value")]));
