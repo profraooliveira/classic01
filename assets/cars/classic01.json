@@ -1,0 +1,5 @@
+{
+  "schema": 1, "id": "classic01", "label": "Classic 01", "base": "c01-1950",
+  "lines": [{ "id": "original", "label": "Original" }],
+  "measures": { "length": [4.17, 0.02], "width": [1.616, 0.02], "height": [1.502, 0.02], "wheelbase": [2.484, 0.01] }
+}

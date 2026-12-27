@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "c01-br-1979",
+  "available": false,
+  "label": "Classic 01, 1979-86",
+  "trait": "Faróis em pé, lanternas grandes",
+  "line": {"id": "brazil", "label": "Brazil"},
+  "years": [1979, 1986],
+  "extends": "c01-br-1970",
+  "model": "assets/versions/c01-br-1979.glb",
+  "palette": {"approximate": true, "colors": ["1f6fa8", "b3151c", "e2641f", "e9b51f", "2f7d46", "17968f", "14264f", "6b2d7b", "d96b8c", "efe7d3", "8b9096", "111214"]}
+}

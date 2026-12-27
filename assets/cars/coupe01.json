@@ -1,0 +1,6 @@
+{
+  "schema": 1, "id": "coupe01", "label": "Coupe 01", "base": "k01",
+  "lines": [{ "id": "single", "label": "Coupe 01" }],
+  "measures": { "length": [4.01, 0.03], "width": [1.71, 0.03], "height": [1.17, 0.02], "wheelbase": [2.17, 0.02],
+                "track": [[1.42, 0.02], [1.50, 0.02]] }
+}

@@ -1,0 +1,20 @@
+[
+  {"id": "classic", "kind": "wheels", "label": "Original", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "steel", "kind": "wheels", "label": "Steel", "file": "assets/parts/wheel_steel.glb", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "spoke", "kind": "wheels", "label": "Spoke", "file": "assets/parts/wheel_spoke.glb", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "dish", "kind": "wheels", "label": "Dish", "file": "assets/parts/wheel_dish.glb", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "five", "kind": "wheels", "label": "Five spoke", "file": "assets/parts/wheel_five.glb", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "wire", "kind": "wheels", "label": "Wire", "file": "assets/parts/wheel_wire.glb", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "slot", "kind": "wheels", "label": "Slotted", "file": "assets/parts/wheel_slot.glb", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "smooth", "kind": "wheels", "label": "Smoothie", "file": "assets/parts/wheel_smooth.glb", "modelled": {"rimSize": 15, "profile": 80, "tyreWidth": 165}},
+  {"id": "blade", "kind": "bumpers", "label": "Original"},
+  {"id": "tube", "kind": "bumpers", "label": "Tubular", "file": "assets/parts/bumper_tube.glb"},
+  {"id": "acc_roof_rack", "kind": "accessory", "label": "Roof rack", "file": "assets/parts/acc_roof_rack.glb", "requires": [], "incompatible": [], "symmetric": true, "hung": false},
+  {"id": "acc_roof_luggage", "kind": "accessory", "label": "Roof luggage", "file": "assets/parts/acc_roof_luggage.glb", "requires": ["acc_roof_rack"], "incompatible": [], "symmetric": false, "hung": false},
+  {"id": "acc_fog_lights", "kind": "accessory", "label": "Fog lights", "file": "assets/parts/acc_fog_lights.glb", "requires": [], "incompatible": [], "symmetric": true, "hung": false},
+  {"id": "acc_sun_visor", "kind": "accessory", "label": "Sun visor", "file": "assets/parts/acc_sun_visor.glb", "requires": [], "incompatible": [], "symmetric": true, "hung": false},
+  {"id": "acc_rear_spoiler", "kind": "accessory", "label": "Rear spoiler", "file": "assets/parts/acc_rear_spoiler.glb", "requires": [], "incompatible": [], "symmetric": true, "hung": false},
+  {"id": "acc_mud_flaps", "kind": "accessory", "label": "Mud flaps", "file": "assets/parts/acc_mud_flaps.glb", "requires": [], "incompatible": [], "symmetric": true, "hung": true},
+  {"id": "acc_exhaust_sport", "kind": "accessory", "label": "Sport exhaust", "file": "assets/parts/acc_exhaust_sport.glb", "requires": [], "incompatible": [], "symmetric": true, "hung": true},
+  {"id": "acc_antenna", "kind": "accessory", "label": "Antenna", "file": "assets/parts/acc_antenna.glb", "requires": [], "incompatible": [], "symmetric": false, "hung": false}
+]
