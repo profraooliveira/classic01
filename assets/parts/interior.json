@@ -1,0 +1,442 @@
+{
+ "parts": {
+  "int_wheel_dished": {
+   "file": "assets/parts/int_wheel_dished.glb",
+   "slot": "steeringWheel",
+   "paint": {
+    "int_wheel_rim": {
+     "by": "dashboard",
+     "shade": 1
+    },
+    "int_wheel_trim": {
+     "by": "chrome"
+    }
+   }
+  },
+  "int_wheel_sport3": {
+   "file": "assets/parts/int_wheel_sport3.glb",
+   "slot": "steeringWheel",
+   "paint": {
+    "int_wheel_rim": {
+     "by": "dashboard",
+     "shade": 1
+    }
+   }
+  },
+  "int_wheel_wood": {
+   "file": "assets/parts/int_wheel_wood.glb",
+   "slot": "steeringWheel",
+   "paint": {
+    "int_wheel_spokes": {
+     "by": "chrome"
+    }
+   }
+  },
+  "int_knob_ball": {
+   "file": "assets/parts/int_knob_ball.glb",
+   "slot": "shiftKnob",
+   "paint": {
+    "int_knob_detail": {
+     "by": "chrome"
+    }
+   }
+  },
+  "int_knob_wood": {
+   "file": "assets/parts/int_knob_wood.glb",
+   "slot": "shiftKnob",
+   "paint": {
+    "int_knob_detail": {
+     "by": "chrome"
+    }
+   }
+  },
+  "int_seats_ribbed": {
+   "file": "assets/parts/int_seats_ribbed.glb",
+   "slot": "seatStyle",
+   "paint": {
+    "int_seat_center": {
+     "by": "seats",
+     "shade": 1
+    },
+    "int_seat_border": {
+     "by": "seats",
+     "shade": 0.75
+    }
+   }
+  },
+  "int_seats_sport": {
+   "file": "assets/parts/int_seats_sport.glb",
+   "slot": "seatStyle",
+   "paint": {
+    "int_seat_center": {
+     "by": "seats",
+     "shade": 1
+    },
+    "int_seat_border": {
+     "by": "seats",
+     "shade": 0.45
+    }
+   }
+  },
+  "int_dash_classic": {
+   "file": "assets/parts/int_dash_classic.glb",
+   "slot": "dashStyle",
+   "paint": {
+    "int_dash_face": {
+     "by": "body"
+    },
+    "int_dash_top": {
+     "by": "body"
+    },
+    "int_dash_chrome": {
+     "by": "chrome"
+    }
+   }
+  },
+  "int_dash_wood": {
+   "file": "assets/parts/int_dash_wood.glb",
+   "slot": "dashStyle",
+   "paint": {
+    "int_dash_top": {
+     "by": "body"
+    },
+    "int_dash_chrome": {
+     "by": "chrome"
+    }
+   }
+  },
+  "int_dash_sport": {
+   "file": "assets/parts/int_dash_sport.glb",
+   "slot": "dashStyle",
+   "paint": {
+    "int_dash_face": {
+     "by": "dashboard",
+     "shade": 1
+    },
+    "int_dash_top": {
+     "by": "dashboard",
+     "shade": 1
+    },
+    "int_dash_chrome": {
+     "by": "chrome"
+    }
+   }
+  }
+ },
+ "originals": {
+  "steeringWheel": "int_orig_wheel",
+  "shiftKnob": "int_orig_knob",
+  "seatStyle": "int_orig_seats",
+  "dashStyle": "int_orig_dash"
+ },
+ "lever": "assets/parts/int_shift_rod.glb",
+ "leverPaint": {
+  "int_rod_chrome": {
+   "by": "chrome"
+  }
+ },
+ "cars": {
+  "assets/classic01.glb": {
+   "lever": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1
+   },
+   "steeringWheel": {
+    "int_wheel": {
+     "at": [
+      0.2695,
+      0.8306,
+      0.5613
+     ],
+     "rx": -65.1,
+     "ry": 180,
+     "scale": 1.15
+    }
+   },
+   "shiftKnob": {
+    "int_knob": {
+     "at": [
+      -0.001,
+      0.7385,
+      0.5275
+     ],
+     "rx": -9.8,
+     "ry": 0,
+     "scale": 1
+    }
+   },
+   "seatStyle": {
+    "seat_front_left": {
+     "at": [
+      0.302,
+      0.242,
+      0.22
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_front_right": {
+     "at": [
+      -0.302,
+      0.242,
+      0.22
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_rear": {
+     "at": [
+      0,
+      0.352,
+      -0.46
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 0.94
+    }
+   },
+   "dashStyle": {
+    "int_dash": {
+     "at": [
+      0.2919,
+      0.874,
+      0.656
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1,
+     "sx": 1.05
+    }
+   }
+  },
+  "assets/versions/c01-1953.glb": {
+   "lever": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1
+   },
+   "steeringWheel": {
+    "int_wheel": {
+     "at": [
+      0.2695,
+      0.8306,
+      0.5613
+     ],
+     "rx": -65.1,
+     "ry": 180,
+     "scale": 1.15
+    }
+   },
+   "shiftKnob": {
+    "int_knob": {
+     "at": [
+      -0.001,
+      0.7385,
+      0.5275
+     ],
+     "rx": -9.8,
+     "ry": 0,
+     "scale": 1
+    }
+   },
+   "seatStyle": {
+    "seat_front_left": {
+     "at": [
+      0.302,
+      0.242,
+      0.22
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_front_right": {
+     "at": [
+      -0.302,
+      0.242,
+      0.22
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_rear": {
+     "at": [
+      0,
+      0.352,
+      -0.46
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 0.94
+    }
+   },
+   "dashStyle": {
+    "int_dash": {
+     "at": [
+      0.2919,
+      0.874,
+      0.656
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1,
+     "sx": 1.05
+    }
+   }
+  },
+  "assets/c01-1965-m.glb": {
+   "lever": null,
+   "steeringWheel": {
+    "int_wheel": {
+     "at": [
+      0.278,
+      0.927,
+      0.525
+     ],
+     "rx": -59,
+     "ry": 180,
+     "scale": 1
+    }
+   },
+   "shiftKnob": {
+    "int_knob": {
+     "at": [
+      -0.001,
+      0.7385,
+      0.5275
+     ],
+     "rx": -9.8,
+     "ry": 0,
+     "scale": 1
+    }
+   },
+   "seatStyle": {
+    "seat_front_left": {
+     "at": [
+      0.302,
+      0.304,
+      0.29
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_front_right": {
+     "at": [
+      -0.302,
+      0.304,
+      0.29
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_rear": {
+     "at": [
+      0,
+      0.37,
+      -0.41
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 0.94
+    }
+   },
+   "dashStyle": {
+    "int_dash": {
+     "at": [
+      0.2947,
+      0.965,
+      0.622
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1,
+     "sx": 1.06
+    }
+   }
+  },
+  "assets/c01-1970-m.glb": {
+   "lever": null,
+   "steeringWheel": {
+    "int_wheel": {
+     "at": [
+      0.278,
+      0.927,
+      0.525
+     ],
+     "rx": -59,
+     "ry": 180,
+     "scale": 1
+    }
+   },
+   "shiftKnob": {
+    "int_knob": {
+     "at": [
+      -0.001,
+      0.7385,
+      0.5275
+     ],
+     "rx": -9.8,
+     "ry": 0,
+     "scale": 1
+    }
+   },
+   "seatStyle": {
+    "seat_front_left": {
+     "at": [
+      0.302,
+      0.304,
+      0.29
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_front_right": {
+     "at": [
+      -0.302,
+      0.304,
+      0.29
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1
+    },
+    "seat_rear": {
+     "at": [
+      0,
+      0.37,
+      -0.41
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 0.94
+    }
+   },
+   "dashStyle": {
+    "int_dash": {
+     "at": [
+      0.2947,
+      0.965,
+      0.622
+     ],
+     "rx": 0,
+     "ry": 0,
+     "scale": 1,
+     "sx": 1.06
+    }
+   }
+  }
+ }
+}

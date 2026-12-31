@@ -29,7 +29,11 @@
       #credits summary { width: max-content; list-style: none; cursor: pointer; padding: 5px 12px; border-radius: 99px; background: #000a; }
       #credits summary::-webkit-details-marker { display: none; }
       #credits div { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(300px, 80vw); padding: 10px 14px;
-                     border-radius: 10px; background: #1c2028f2; border: 1px solid #3a4150; max-height: 40dvh; overflow-y: auto; }
+                     border-radius: 10px; background: #1c2028f2; border: 1px solid #3a4150; max-height: min(70dvh, 560px);
+                     overflow-y: auto; overscroll-behavior: contain; color-scheme: dark; line-height: 1.45; overflow-wrap: break-word; }
+      #credits div:focus-visible { outline: 2px solid #f0b429; outline-offset: -2px; }
+      #credits h3 { margin: 0 0 6px; font-size: 13px; }
+      #credits h3 ~ h3 { margin-top: 12px; padding-top: 10px; border-top: 1px solid #3a4150; }
       #credits p { margin: 0 0 6px; }
       #credits p:last-child { margin: 0; }
       #credits a { color: #f0b429; overflow-wrap: anywhere; }
@@ -41,8 +45,18 @@
       button { font: inherit; color: inherit; padding: 6px 11px; cursor: pointer; background: #282e39;
                border: 1px solid #3a4150; border-radius: 7px; }
       button.on { border-color: #f0b429; background: #3d3624; }
+      #wheels.grouped { display: block; }
+      #wheels details { margin: 0 0 4px; }
+      #wheels summary { display: flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; font-size: 12px; color: #9aa1ae; border-radius: 7px; }
+      #wheels summary::-webkit-details-marker { display: none; }
+      #wheels summary::before { content: "▸" / ""; width: 10px; }
+      #wheels details[open] > summary::before { content: "▾" / ""; }
+      #wheels summary span { margin-left: auto; color: #e8e6df; }
+      #wheels details[open] > summary span { display: none; }
+      #wheels details > div { padding: 2px 0 6px; }
       .row.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .places button { padding: 3px 3px 4px; font-size: 12px; line-height: 1.2; }
+      .places button span:not(.clear) { pointer-events: none; }
       .places img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; margin-bottom: 4px; pointer-events: none; }
       .places .clear { display: block; aspect-ratio: 3 / 2; border-radius: 4px; margin-bottom: 4px; pointer-events: none;
                        background: repeating-conic-gradient(#8b909a 0 25%, #c3c7ce 0 50%) 0 0/16px 16px; }
@@ -58,21 +72,21 @@
       body[data-tone="dark"] .title { text-shadow: 0 1px 8px #000a; }
       body[data-tone="light"] .title { color: #171a20; text-shadow: 0 0 6px #fff, 0 0 14px #fffa; }
       body[data-tone="light"] .title p { opacity: .75; }
-      #accessories button.busy { opacity: .55; cursor: progress; }
+      #fogLamps button.busy, #accessories button.busy { opacity: .55; cursor: progress; }
       #cars button.busy { opacity: .55; cursor: progress; }
       #cars.waiting { pointer-events: none; }   #cars button { min-height: 44px; }
       #yearSection { display: none; }
       #yearSection.on { display: block; }
-      #years > span { display: block; margin: 6px 0 4px; font-size: 11px; color: #9aa1ae; }
-      #years > div { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 4px; }
+      #years > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 4px; }
       #years button { min-height: 44px; padding: 0; font-size: 10.5px; white-space: nowrap; }
-      #years button:disabled { cursor: default; color: #9aa1ae; border-style: dashed; }
-      #years button span { display: block; font-size: 9px; line-height: 1.2; text-transform: uppercase; }
+      #accessories button:disabled, #fogLamps button:disabled, #fogLens button:disabled,
+      #fogCovers button:disabled, #bumpers button:disabled, #views button:disabled { opacity: .35; cursor: default; }
       #years button.busy { animation: waiting .8s ease-in-out infinite alternate; }
       #years.waiting { pointer-events: none; }
       #years.waiting button { cursor: progress; }
       @media (prefers-reduced-motion: reduce) { #years button.busy { animation: none; opacity: .55; } }
       .swatches button { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid #0006; }
+      .swatches button:disabled { opacity: 0.3; cursor: default; }
       .swatches button.on { outline: 2px solid #f0b429; outline-offset: 2px; }
       input[type=range] { width: 100%; accent-color: #f0b429; }
       input[type=color] { width: 46px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -81,6 +95,7 @@
       @media (max-width: 760px) {
         body { flex-direction: column; }
         main { flex: none; height: 52dvh; }
+        #credits div { max-height: 40dvh; }
         aside { width: 100%; flex: 1; border-left: 0; border-top: 1px solid #2c313c; }
       }
     </style>
@@ -88,20 +103,35 @@
   <body>
     <div id="panel" class="loading" hs-class="ui.Panel">
       <main>
-        <html-stage src="main.js" width="900" height="640" frame-rate="60" background-color="#14171d"></html-stage>
-        <div class="title"><h1 id="carName">Classic 01</h1><p>Drag to orbit · scroll or pinch to zoom · click a part</p></div>
+        <html-stage width="900" height="640" frame-rate="60" background-color="#14171d"></html-stage>
+        <div class="title"><h1 id="carName">Classic 01</h1><p id="hint">Drag to orbit · scroll or pinch to zoom · click a part</p></div>
         <p id="partName"></p>
         <div id="notice" role="status"><span id="noticeText"></span><button id="reload" type="button">Reload</button></div>
         <details id="credits">
           <summary>Credits</summary>
-          <div>
-            <p>Car body based on "VW Beetle" by parasar (Blend Swap; original title quoted for attribution only), CC BY 4.0, modified.</p>
-            <p>Model: <a href="https://www.blendswap.com/blend/22856" target="_blank" rel="noopener">https://www.blendswap.com/blend/22856</a></p>
-            <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
-            <p>Coupe 01: based on "Puma gte" by martanda (Blend Swap; original title quoted for attribution only), licensed under CC BY 3.0. Modified: emblems, lettering and plates removed, textures discarded, objects renamed, parts and wheels separated, door windows, liners, floor and a simplified engine added, materials rebuilt, polygon count reduced.</p>
-            <p>Model: <a href="https://www.blendswap.com/blend/8782" target="_blank" rel="noopener">https://www.blendswap.com/blend/8782</a></p>
-            <p>Licence: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/3.0/</a></p>
-            <p>Studios and places: Poly Haven, CC0.</p>
+          <div tabindex="0" role="region" aria-label="Credits">
+            <h3>Purchased model, not open content</h3>
+            <p data-credit="licensed">Classic 01, 1965–67 and 1970–79 bodies: based on "Volkswagen Beetle" (original title quoted for attribution only) by rodrigo-marini82, CGTrader, Model ID 3403822, modified.</p>
+            <p data-credit="licensed">Licensed copy bought for this project under the CGTrader Royalty Free License (no AI). The licence covers the author of this project only. It does not pass to forks, mirrors or players.</p>
+            <p data-credit="licensed">Changes, 1965–67: maker’s badge, model lettering and antenna removed; original materials and textures replaced; parts and wheels separated; polygon count reduced; tyres, hubcaps, headlamps and number plate lamp remade; engine and luggage compartment details added.</p>
+            <p data-credit="licensed">Changes, 1970–79: the above, plus rear lid, tail lamps, bumpers and other body details reshaped, right-hand mirror removed and a front number plate mount added.</p>
+            <p data-credit="licensed">How it is packaged: each body is stored in a sealed file of this project, in a format that is not meant to be taken out. The original files are not published.</p>
+            <p data-credit="licensed">You may not extract, unseal, convert, reuse or redistribute this model or any part of it, or use it to train or feed AI systems. If you want the model, get your own licence from the author’s listing.</p>
+            <p data-credit="licensed">Model: <a href="https://www.cgtrader.com/3d-models/car/antique-car/volkswagem-beetle-1965" target="_blank" rel="noopener">https://www.cgtrader.com/3d-models/car/antique-car/volkswagem-beetle-1965</a></p>
+            <p data-credit="licensed">Licence terms: <a href="https://www.cgtrader.com/pages/terms-and-conditions" target="_blank" rel="noopener">https://www.cgtrader.com/pages/terms-and-conditions</a></p>
+            <h3>Open models and places</h3>
+            <p data-credit="classic01">Classic 01, all other bodies: based on "VW Beetle" by parasar (Blend Swap; original title quoted for attribution only), CC BY 4.0, modified.</p>
+            <p data-credit="classic01">Model: <a href="https://www.blendswap.com/blend/22856" target="_blank" rel="noopener">https://www.blendswap.com/blend/22856</a></p>
+            <p data-credit="classic01">Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
+            <p data-credit="coupe01">Coupe 01: based on "Puma gte" by martanda (Blend Swap; original title quoted for attribution only), licensed under CC BY 3.0. Modified: emblems, lettering and plates removed, textures discarded, objects renamed, parts and wheels separated, door windows, liners, floor and a simplified engine added, materials rebuilt, polygon count reduced.</p>
+            <p data-credit="coupe01">Model: <a href="https://www.blendswap.com/blend/8782" target="_blank" rel="noopener">https://www.blendswap.com/blend/8782</a></p>
+            <p data-credit="coupe01">Licence: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/3.0/</a></p>
+            <p>Studios and places: Poly Haven, CC0, except for the places below.</p>
+            <p>Ground and material textures: ambientCG, CC0. Wheels, bumpers, accessories, interior parts and painted skies: made for this project.</p>
+            <p data-credit="marco_zero">Marco Zero: "Praça do Marco Zero, Recife" by Wilfredo Rodríguez (Wilfredor), via Wikimedia Commons, CC0, modified (retouched, sky and surroundings completed). <a href="https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_do_Marco_Zero,_Recife,_Pernambuco,_Brasil.jpg" target="_blank" rel="noopener">Photo</a></p>
+            <p data-credit="red_dirt_road">Red dirt road: "Fotos 360 Bom Jardim - Jacinto MG 79" by Túllio F, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified (retouched and cropped). <a href="https://commons.wikimedia.org/wiki/File:Fotos_360_Bom_Jardim_-_Jacinto_MG_79.jpg" target="_blank" rel="noopener">Photo</a></p>
+            <p data-credit="village_street">Village street: "Fotos 360 Bom Jardim - Jacinto MG 50" by Túllio F, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified (retouched and cropped). <a href="https://commons.wikimedia.org/wiki/File:Fotos_360_Bom_Jardim_-_Jacinto_MG_50.jpg" target="_blank" rel="noopener">Photo</a></p>
+            <p data-credit="church_square">Church square: "Nivel de rua 360 - Rubim 10" by Túllio F, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified (retouched and cropped). <a href="https://commons.wikimedia.org/wiki/File:Nivel_de_rua_360_-_Rubim_10.jpg" target="_blank" rel="noopener">Photo</a></p>
           </div>
         </details>
         <button id="capture" type="button" title="Save a picture of the car">
@@ -117,6 +147,14 @@
           <h2>Year</h2>
           <div id="years"></div>
         </div>
+        <div>
+          <h2>View</h2>
+          <div id="views" class="row" role="group" aria-label="View">
+            <button type="button" data-value="outside" class="on" aria-pressed="true">Outside</button>
+            <button type="button" data-value="cabin" aria-pressed="false">Cabin</button>
+            <button type="button" data-value="cutaway" aria-pressed="false">Cutaway</button>
+          </div>
+        </div>
         <h2>Environment</h2>
         <div id="environments" class="row places">
           <button type="button" data-value="studio_small_08"><img src="assets/env/thumbs/studio_small_08.png" alt="" />Studio</button>
@@ -129,6 +167,12 @@
           <button type="button" data-value="rural_asphalt_road"><img src="assets/env/thumbs/rural_asphalt_road.jpg" alt="" />Road</button>
           <button type="button" data-value="german_town_street"><img src="assets/env/thumbs/german_town_street.jpg" alt="" />Town</button>
           <button type="button" data-value="dirt_bike_track_01"><img src="assets/env/thumbs/dirt_bike_track_01.jpg" alt="" />Dirt</button>
+          <button type="button" data-value="red_dirt_road"><img src="assets/env/thumbs/red_dirt_road.jpg" alt="" />Red dirt road</button>
+          <button type="button" data-value="village_street"><img src="assets/env/thumbs/village_street.jpg" alt="" />Village street</button>
+          <button type="button" data-value="church_square"><img src="assets/env/thumbs/church_square.jpg" alt="" />Church square</button>
+          <button type="button" data-value="red_earth_orchard"><img src="assets/env/thumbs/red_earth_orchard.jpg" alt="" />Red earth orchard</button>
+          <button type="button" data-value="seaside_promenade"><img src="assets/env/thumbs/seaside_promenade.jpg" alt="" />Seaside promenade</button>
+          <button type="button" data-value="marco_zero"><img src="assets/env/thumbs/marco_zero.jpg" alt="" />Marco Zero</button>
           <button type="button" data-value="no_background" title="Capture saves a transparent PNG"><span class="clear"></span>No background</button>
         </div>
         <h2>Paint</h2>
@@ -140,12 +184,34 @@
         </div>
         <h2>Wheel colour</h2>
         <div id="rims" class="row swatches"></div>
+        <div>
+          <h2>Seats</h2>
+          <div id="seats" class="row swatches"></div>
+          <h2>Dashboard</h2>
+          <div id="dashboard" class="row swatches"></div>
+          <h2>Steering wheel</h2>
+          <div id="steeringWheel" class="row"></div>
+          <h2>Shift knob</h2>
+          <div id="shiftKnob" class="row"></div>
+          <h2>Seats style</h2>
+          <div id="seatStyle" class="row"></div>
+          <h2>Dashboard style</h2>
+          <div id="dashStyle" class="row"></div>
+        </div>
         <h2>Wheels</h2>
         <div id="wheels" class="row">
           <button type="button" data-value="classic">Original</button><button type="button" data-value="steel">Steel</button>
-          <button type="button" data-value="spoke">Spoke</button><button type="button" data-value="dish">Dish</button>
+          <button type="button" data-value="spoke">Spoke</button>
           <button type="button" data-value="five">Five spoke</button><button type="button" data-value="wire">Wire</button>
-          <button type="button" data-value="slot">Slotted</button><button type="button" data-value="smooth">Smoothie</button>
+          <button type="button" data-value="sixspoke">Six spoke</button><button type="button" data-value="flatdisc">Flat disc</button><button type="button" data-value="ringcap">Trim ring cap</button>
+          <button type="button" data-value="pressed">Pressed slots</button><button type="button" data-value="fiveflat">Flat five</button>
+          <button type="button" data-value="hubdome">Round hubcap</button><button type="button" data-value="hubflat">Flat hubcap</button><button type="button" data-value="steel70">Steel 70s</button>
+          <button type="button" data-value="steel70cap">Steel 70s (cap)</button><button type="button" data-value="sixslot">Six slot</button><button type="button" data-value="flaredcross">Flared cross</button>
+          <button type="button" data-value="quadstar">Quad star</button><button type="button" data-value="brickring">Brick ring</button><button type="button" data-value="castlestar">Castle star</button>
+          <button type="button" data-value="fiveleaf">Five leaf</button><button type="button" data-value="radialwindow">Radial window</button><button type="button" data-value="sweptvent">Swept vent</button>
+          <button type="button" data-value="teardrop">Teardrop</button><button type="button" data-value="forklattice">Fork lattice</button><button type="button" data-value="notchsteel">Notch steel</button>
+          <button type="button" data-value="domevent">Dome vent</button><button type="button" data-value="dialholes">Dial holes</button><button type="button" data-value="discslots">Disc slots</button>
+          <button type="button" data-value="deepfive">Deep five</button><button type="button" data-value="straightblade">Straight blade</button><button type="button" data-value="classicsteel">Classic steel</button>
         </div>
         <div id="tyres" class="row" style="margin-top:8px">
           <button type="button" data-value="whitewall" aria-pressed="false">Whitewall tyres</button>
@@ -163,6 +229,25 @@
         <h2>Bumpers</h2>
         <div id="bumpers" class="row">
           <button type="button" data-value="blade">Original</button><button type="button" data-value="tube">Tubular</button>
+          <button type="button" data-value="bmp50">Early blade (new)</button>
+          <button type="button" data-value="bmp53">Blade and bars (new)</button>
+          <button type="button" data-value="bmparch">Hoop bars (new)</button>
+          <button type="button" data-value="bmp68">Heavy blade (new)</button>
+          <button type="button" data-value="bmp79">Wide blade (new)</button>
+        </div>
+        <div>
+          <h2>Fog lights</h2>
+          <div id="fogLamps" class="row">
+            <button type="button" data-value="none">None</button><button type="button" data-value="acc_fog_lights">Standard</button><button type="button" data-value="acc_fog_lights_large">Large</button>
+          </div>
+          <h2>Fog lens</h2>
+          <div id="fogLens" class="row">
+            <button type="button" data-value="clear">Clear</button><button type="button" data-value="yellow">Yellow</button><button type="button" data-value="amber">Amber</button>
+          </div>
+          <h2>Fog covers</h2>
+          <div id="fogCovers" class="row">
+            <button type="button" data-value="none">None</button><button type="button" data-value="white">White</button><button type="button" data-value="black">Black</button>
+          </div>
         </div>
         <h2>Accessories</h2>
         <div id="accessories" class="row"></div>
@@ -182,6 +267,6 @@
         <div class="row actions"><button id="randomize" type="button">Randomize</button><button id="reset" type="button">Reset</button></div>
       </aside>
     </div>
-    <script src="vendor/htmlscript.browser.js"></script>
+    <script src="main.js" hs-manual></script>
   </body>
 </html>

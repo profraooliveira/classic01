@@ -2,11 +2,14 @@
   "schema": 1,
   "id": "c01-1968",
   "available": false,
-  "label": "Classic 01, 1968-70",
-  "trait": "Faróis em pé, para-choques altos",
+  "label": "Classic 01, 1968-69",
+  "trait": "Para-choques de lâmina, lanternas maiores",
   "line": {"id": "original", "label": "Original"},
-  "years": [1968, 1970],
+  "years": [1968, 1969],
   "extends": "c01-1965",
   "model": "assets/versions/c01-1968.glb",
-  "palette": {"approximate": true, "colors": ["1f6fa8", "b3151c", "e2641f", "e9b51f", "2f7d46", "17968f", "14264f", "6b2d7b", "d96b8c", "efe7d3", "8b9096", "111214"]}
+  "offers": ["classic", "steel", "spoke", "five", "wire", "blade", "tube", "acc_roof_rack", "acc_roof_luggage", "acc_fog_lights", "acc_sun_visor", "acc_rear_spoiler", "acc_mud_flaps", "acc_exhaust_sport", "acc_antenna"],
+  "previewOffers": ["acc_fog_lights_large"],
+  "attach": {"acc_fog_lights": {"blade": {"support": "suspension_body", "position": [0, 0.029, -0.002], "scale": [1, 1, 1], "contacts": [[0.5395, 0.386, 2.016], [-0.5395, 0.386, 2.016], [0.5205, 0.386, 2.016], [-0.5205, 0.386, 2.016], [0.53, 0.386, 2.0065], [-0.53, 0.386, 2.0065], [0.53, 0.386, 2.0255], [-0.53, 0.386, 2.0255]]}},
+ "acc_fog_lights_large": {"blade": {"support": "suspension_body", "position": [0, 0.029, -0.002], "scale": [1, 1, 1], "contacts": [[0.5395, 0.386, 2.016], [-0.5395, 0.386, 2.016], [0.5205, 0.386, 2.016], [-0.5205, 0.386, 2.016], [0.53, 0.386, 2.0065], [-0.53, 0.386, 2.0065], [0.53, 0.386, 2.0255], [-0.53, 0.386, 2.0255]], "piece": "acc_fog_lights"}}}
 }

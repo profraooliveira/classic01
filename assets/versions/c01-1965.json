@@ -3,10 +3,10 @@
   "id": "c01-1965",
   "available": false,
   "label": "Classic 01, 1965-67",
-  "trait": "Vidros grandes, colunas finas",
+  "trait": "Vidro traseiro e lanternas maiores",
   "line": {"id": "original", "label": "Original"},
   "years": [1965, 1967],
   "extends": "c01-1958",
   "model": "assets/versions/c01-1965.glb",
-  "palette": {"approximate": true, "colors": ["1f6fa8", "b3151c", "e2641f", "e9b51f", "2f7d46", "17968f", "14264f", "6b2d7b", "d96b8c", "efe7d3", "8b9096", "111214"]}
+  "attach": {"acc_rear_spoiler": {"any": {"support": "suspension_body", "position": [0, 0.072, 0.14], "scale": [1, 1, 1], "contacts": [[0.26, 1.3454, -0.96], [-0.26, 1.3454, -0.96], [0.2422, 1.3366, -0.9812], [-0.2422, 1.3366, -0.9812]]}}}
 }

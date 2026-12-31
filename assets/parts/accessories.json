@@ -34,12 +34,27 @@
   "label": "Fog lights",
   "materials": [
    "chrome",
-   "light_clear"
+   "fog_lens"
   ],
   "requires": [],
   "incompatible": [],
   "attach": "suspension_body",
   "triangles": 1240
+ },
+ {
+  "id": "acc_fog_lights_large",
+  "file": "acc_fog_lights_large.glb",
+  "label": "Large fog lights",
+  "materials": [
+   "chrome",
+   "fog_lens"
+  ],
+  "requires": [],
+  "incompatible": [
+   "acc_fog_lights"
+  ],
+  "attach": "suspension_body",
+  "triangles": 2116
  },
  {
   "id": "acc_sun_visor",
@@ -106,5 +121,23 @@
   "incompatible": [],
   "attach": "suspension_body",
   "triangles": 496
+ },
+ {
+  "id": "acc_engine_scoop",
+  "file": "acc_engine_scoop.glb",
+  "label": "Engine scoop",
+  "requires": [],
+  "incompatible": [
+   "acc_engine_scoop_paint"
+  ]
+ },
+ {
+  "id": "acc_engine_scoop_paint",
+  "file": "acc_engine_scoop_paint.glb",
+  "label": "Engine scoop (body color)",
+  "requires": [],
+  "incompatible": [
+   "acc_engine_scoop"
+  ]
  }
 ]

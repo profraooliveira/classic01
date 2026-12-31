@@ -1,0 +1,44 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  SEALED_TAG: sealed-2026-12-31
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch sealed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p assets/sealed
+          gh release download "$SEALED_TAG" --repo "$GITHUB_REPOSITORY" --dir assets/sealed --pattern '*.bin' --clobber
+          cd assets/sealed && sha256sum -c ../../sealed.sha256
+      - name: Check the package is complete
+        run: |
+          node -e '
+            const fs = require("fs");
+            const files = JSON.parse(fs.readFileSync("files.json", "utf8"));
+            const missing = files.filter(f => !fs.existsSync(f));
+            if (missing.length) { console.error("missing: " + missing.join(", ")); process.exit(1); }
+            console.log("ok: " + files.length + " files");
+          '
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

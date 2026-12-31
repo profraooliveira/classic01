@@ -1,12 +1,10 @@
 {
   "schema": 1,
   "id": "c01-1953",
-  "available": false,
   "label": "Classic 01, 1953-57",
   "trait": "Vidro traseiro oval",
   "line": {"id": "original", "label": "Original"},
   "years": [1953, 1957],
   "extends": "c01-1950",
-  "model": "assets/versions/c01-1953.glb",
-  "palette": {"approximate": true, "colors": ["1f6fa8", "b3151c", "e2641f", "e9b51f", "2f7d46", "17968f", "14264f", "6b2d7b", "d96b8c", "efe7d3", "8b9096", "111214"]}
+  "model": "assets/versions/c01-1953.glb"
 }
