@@ -25,6 +25,22 @@
       #notice.on { display: flex; }
       #reload { display: none; padding: 3px 10px; }
       #notice.stopped #reload { display: block; }
+      #newGarage { display: none; padding: 3px 10px; }
+      #notice.unreadable #newGarage { display: block; }
+      /* on a narrow screen the button goes under the words */
+      #notice.unreadable { flex-wrap: wrap; justify-content: center; white-space: normal; text-align: center; border-radius: 14px; }
+      #lossAsk { display: none; position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%);
+                 width: min(320px, calc(100% - 16px)); max-height: calc(100% - 16px); flex-direction: column; padding: 12px 16px;
+                 border-radius: 14px; background: #3d2a12f7; border: 1px solid #f0b429; font-size: 13px; color: #e8e6df; }
+      #lossAsk.on { display: flex; }
+      /* only the list scrolls: the title and the two answers stay on screen */
+      #lossText { min-height: 0; overflow-y: auto; }
+      #lossTitle, #lossAsk .row { flex: none; }
+      #lossAsk p { margin: 0 0 8px; }
+      #lossTitle { font-size: 15px; font-weight: 600; }
+      #lossList { white-space: pre-line; }
+      #lossAsk .row { justify-content: flex-end; }
+      #lossAsk button { min-height: 44px; }
       #credits { position: absolute; left: 12px; bottom: 12px; font-size: 12px; }
       #credits summary { width: max-content; list-style: none; cursor: pointer; padding: 5px 12px; border-radius: 99px; background: #000a; }
       #credits summary::-webkit-details-marker { display: none; }
@@ -106,7 +122,12 @@
         <html-stage width="900" height="640" frame-rate="60" background-color="#14171d"></html-stage>
         <div class="title"><h1 id="carName">Classic 01</h1><p id="hint">Drag to orbit · scroll or pinch to zoom · click a part</p></div>
         <p id="partName"></p>
-        <div id="notice" role="status"><span id="noticeText"></span><button id="reload" type="button">Reload</button></div>
+        <div id="notice" role="status"><span id="noticeText"></span><button id="reload" type="button">Reload</button><button id="newGarage" type="button">Start a new garage</button></div>
+        <div id="lossAsk" role="alertdialog" aria-labelledby="lossTitle" aria-describedby="lossText">
+          <p id="lossTitle"></p>
+          <div id="lossText"><p>This year can't keep:</p><p id="lossList"></p></div>
+          <div class="row"><button id="lossKeep" type="button">Keep my car</button><button id="lossChange" type="button">Change year</button></div>
+        </div>
         <details id="credits">
           <summary>Credits</summary>
           <div tabindex="0" role="region" aria-label="Credits">
